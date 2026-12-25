@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>কথা থেকে লেখা</title>
+<meta name="description" content="বাংলা কথা থেকে লেখা বানানোর ফ্রি ডেমো। AI মডেল আপনার ব্রাউজারেই চলে, অডিও কোথাও পাঠানো হয় না।">
+<link rel="canonical" href="https://bangla-speech-to-text-yusuf.vercel.app/">
+<link rel="alternate" type="text/markdown" href="/index.md">
+<meta property="og:title" content="কথা থেকে লেখা">
+<meta property="og:description" content="বাংলা কথা থেকে লেখা বানানোর ফ্রি ডেমো। AI মডেল আপনার ব্রাউজারেই চলে, অডিও কোথাও পাঠানো হয় না।">
+<meta property="og:url" content="https://bangla-speech-to-text-yusuf.vercel.app/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "কথা থেকে লেখা", "url": "https://bangla-speech-to-text-yusuf.vercel.app/", "inLanguage": "bn", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "description": "বাংলা কথা থেকে লেখা বানানোর ফ্রি ডেমো। AI মডেল আপনার ব্রাউজারেই চলে, অডিও কোথাও পাঠানো হয় না।"}</script>
+<style>
+  :root { --ink:#17212b; --paper:#eef2f3; --accent:#a3262a }
+  * { box-sizing:border-box }
+  [hidden] { display:none !important }
+  body { margin:0; background:var(--paper); color:var(--ink); font:17px/1.65 "Noto Sans Bengali","Nirmala UI",sans-serif }
+  main { width:min(100%,720px); margin:auto; padding:40px 20px; display:grid; grid-template-columns:minmax(0,1fr); gap:20px }
+  h1 { font-size:30px; line-height:1.3; margin:0 0 8px } h2 { font-size:21px; margin:0 0 8px }
+  p, ul { margin:0 0 8px }
+  a { color:inherit }
+  .row { display:flex; flex-wrap:wrap; gap:12px; align-items:center }
+  button, .file { font:inherit; min-height:48px; padding:9px 20px; border-radius:6px; border:1px solid var(--ink); background:none; color:inherit; cursor:pointer }
+  button.main { background:var(--accent); border-color:var(--accent); color:#fff }
+  button:disabled, .file:has(:disabled) { opacity:.5; cursor:not-allowed }
+  .file input { position:absolute; opacity:0; width:1px; height:1px }
+  :focus-visible, .file:focus-within { outline:3px solid #c0791b; outline-offset:2px }
+  textarea { width:100%; min-height:200px; font:inherit; font-size:19px; padding:16px; border:1px solid #8b999f; border-radius:6px; background:#fff; color:inherit; resize:vertical }
+  progress { width:100%; accent-color:var(--accent) }
+</style>
+</head>
+<body>
+<main>
+  <header data-text>
+    <h1>কথা থেকে লেখা</h1>
+    <p>বাংলায় বলুন বা অডিও ফাইল দিন। AI মডেল আপনার ব্রাউজারেই চলে, অডিও কোথাও পাঠানো হয় না।</p>
+    <p>প্রথমবার প্রায় ২৯০ MB মডেল নামাতে হয়। Wi-Fi ও কম্পিউটার ব্যবহার করা ভালো।</p>
+  </header>
+  <button id="load" class="main">মডেল নামান (২৯০ MB)</button>
+  <progress id="bar" max="100" value="0" aria-label="মডেল নামার অগ্রগতি" hidden></progress>
+  <div class="row">
+    <button id="record" class="main" disabled>রেকর্ড শুরু</button>
+    <label class="file">ফাইল বাছুন<input id="file" type="file" accept="audio/*,video/*" disabled></label>
+  </div>
+  <p id="status" role="status">আগে মডেল নামান।</p>
+  <textarea id="text" aria-label="পাওয়া লেখা" placeholder="লেখা এখানে আসবে।"></textarea>
+  <div><button id="copy" disabled>কপি</button></div>
+  <section data-text>
+    <h2>যা জানা দরকার</h2>
+    <ul>
+      <li>একবারে সর্বোচ্চ ৫ মিনিটের অডিও দেওয়া যায়।</li>
+      <li>গতি আপনার কম্পিউটারের ওপর নির্ভর করে।</li>
+      <li>নাম ও সংখ্যা নিজে মিলিয়ে নিন, ভুল হতে পারে।</li>
+      <li>সাবটাইটেল ও অফলাইন ব্যবহারের জন্য GitHub-এর Python সংস্করণ নিন।</li>
+    </ul>
+    <p>মডেল: <a href="https://huggingface.co/shamim1122/whisper-small-bangla-onnx">whisper-small-bangla-onnx</a> (Apache-2.0)</p>
+    <p><a href="https://github.com/yusufhasanaditta/bangla-speech-to-text">GitHub-এ কোড দেখুন</a></p>
+  </section>
+</main>
+<script type="module" src="/main.js"></script>
+</body>
+</html>

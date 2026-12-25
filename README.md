@@ -4,6 +4,8 @@ Turns spoken Bangla into text and subtitles on an ordinary laptop. No GPU and no
 
 ![Web page showing a Bangla transcript](docs/screenshot.png)
 
+**Live demo:** https://bangla-speech-to-text-yusuf.vercel.app (downloads a 290 MB model once; audio is never uploaded)
+
 ## The problem
 
 The standard Whisper `small` model does badly on Bangla. On the first test clip it wrote Hindi letters:
@@ -64,6 +66,12 @@ For the second one, run `python download_model.py accurate`, then add `--model a
 
 The server listens only on `127.0.0.1`, refuses requests from other websites, and does not save or log audio or text.
 
+## Web demo
+
+`site/` runs a Bangla Whisper model inside the visitor's browser with Transformers.js. It is a different model from the Python app, takes up to 5 minutes of audio and makes no subtitles. On the same four clips it got 8 of 38 words wrong (21.1%) and took 23-28 s per clip on this laptop.
+
+Publish it with `vercel deploy --prod`. After changing the page text, run `python build_text.py site`.
+
 ## Tests
 
 ```bash
@@ -76,6 +84,7 @@ The tests use a fake model and finish in seconds. `evaluate.py` checks the real 
 
 - `fast`: [livli/whisper-small-bn-ct2](https://huggingface.co/livli/whisper-small-bn-ct2), from [anuragshas/whisper-small-bn](https://huggingface.co/anuragshas/whisper-small-bn), Apache-2.0
 - `accurate`: [SayedShaun/bengali-whisper-medium-ct2](https://huggingface.co/SayedShaun/bengali-whisper-medium-ct2), weights by tugstugi (team Chimege), Apache-2.0
+- Web demo: [shamim1122/whisper-small-bangla-onnx](https://huggingface.co/shamim1122/whisper-small-bangla-onnx), from [arif11/bangla-ASR-v5](https://huggingface.co/arif11/bangla-ASR-v5), Apache-2.0
 - [faster-whisper](https://github.com/SYSTRAN/faster-whisper), MIT
 
 The code is under the MIT License.

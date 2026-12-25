@@ -1,0 +1,9 @@
+# কথা থেকে লেখা
+
+> বাংলা কথা থেকে লেখা বানানোর ফ্রি ডেমো। AI মডেল আপনার ব্রাউজারেই চলে, অডিও কোথাও পাঠানো হয় না।
+
+Base URL: https://bangla-speech-to-text-yusuf.vercel.app/
+
+## Pages
+
+- [কথা থেকে লেখা](https://bangla-speech-to-text-yusuf.vercel.app/index.md): the full page as Markdown
