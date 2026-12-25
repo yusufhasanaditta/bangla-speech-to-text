@@ -1,0 +1,6 @@
+[
+  {"file": "01_weather.mp3", "voice": "bn-BD-NabanitaNeural", "text": "আজ ঢাকায় অনেক বৃষ্টি হচ্ছে, তাই রাস্তায় যানজট বেশি।"},
+  {"file": "02_school.mp3", "voice": "bn-BD-PradeepNeural", "text": "আমি প্রতিদিন সকালে স্কুলে যাই এবং বিকালে মাঠে খেলি।"},
+  {"file": "03_market.mp3", "voice": "bn-BD-NabanitaNeural", "text": "বাজার থেকে দুই কেজি চাল আর এক কেজি ডাল কিনে আনো।"},
+  {"file": "04_country.mp3", "voice": "bn-BD-PradeepNeural", "text": "বাংলাদেশ একটি নদীমাতৃক দেশ। এ দেশের মানুষ খুব পরিশ্রমী।"}
+]

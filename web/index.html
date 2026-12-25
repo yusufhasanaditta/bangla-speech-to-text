@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>কথা থেকে লেখা</title>
+<style>
+  :root { --ink:#17212b; --paper:#eef2f3; --accent:#a3262a; --line:#c3cdd1; --card:#fff }
+  * { box-sizing:border-box }
+  body { margin:0; background:var(--paper); color:var(--ink); font:17px/1.65 "Noto Sans Bengali","Nirmala UI",sans-serif }
+  main { width:min(100%,720px); margin:auto; padding:40px 20px; display:grid; gap:20px }
+  h1 { font-size:30px; line-height:1.3; margin:0 }
+  p { margin:0 }
+  .row { display:flex; flex-wrap:wrap; gap:12px }
+  button, .file { font:inherit; min-height:48px; padding:9px 20px; border-radius:6px; border:1px solid var(--ink); background:none; color:inherit; cursor:pointer }
+  button:hover, .file:hover { background:#dde5e7 }
+  #record { background:var(--accent); border-color:var(--accent); color:#fff }
+  #record:hover { background:#861d21 }
+  button:disabled { opacity:.5; cursor:not-allowed }
+  .file:has(:disabled) { opacity:.5; cursor:not-allowed }
+  .file input { position:absolute; opacity:0; width:1px; height:1px }
+  :focus-visible, .file:focus-within { outline:3px solid #2b6cb0; outline-offset:2px }
+  textarea { width:100%; min-height:220px; font:inherit; font-size:19px; padding:16px; border:1px solid var(--line); border-radius:6px; background:var(--card); color:inherit; resize:vertical }
+</style>
+</head>
+<body>
+<main>
+  <h1>কথা থেকে লেখা</h1>
+  <p>বাংলায় বলুন বা অডিও ফাইল দিন। সবকিছু এই কম্পিউটারেই হয়, অডিও কোথাও পাঠানো বা সেভ করা হয় না।</p>
+  <div class="row">
+    <button id="record">রেকর্ড শুরু</button>
+    <label class="file">ফাইল বাছুন<input id="file" type="file" accept="audio/*,video/*"></label>
+  </div>
+  <p id="status" role="status">প্রস্তুত।</p>
+  <textarea id="text" aria-label="পাওয়া লেখা" placeholder="লেখা এখানে আসবে। দরকারে ঠিক করে নিন।"></textarea>
+  <div class="row">
+    <button id="copy" disabled>কপি</button>
+    <button id="srt" disabled>সাবটাইটেল (.srt)</button>
+  </div>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const MAX_BYTES = 25 * 1024 * 1024;
+let recorder = null, subtitles = '';
+const say = message => { $('status').textContent = message; };
+function setBusy(busy) { $('record').disabled = $('file').disabled = busy; }
+
+async function send(blob) {
+  if (!blob.size || blob.size > MAX_BYTES) {
+    setBusy(false);
+    say('ফাইল খালি অথবা ২৫ MB-এর বেশি।');
+    return;
+  }
+  setBusy(true);
+  const started = Date.now();
+  const timer = setInterval(() => say(`লেখা হচ্ছে... ${Math.round((Date.now() - started) / 1000)} সেকেন্ড`), 1000);
+  say('লেখা হচ্ছে...');
+  try {
+    const res = await fetch('/transcribe', { method: 'POST', body: blob });
+    const data = await res.json();
+    if (!res.ok) { say(data.error); return; }
+    $('text').value = data.text;
+    subtitles = data.srt;
+    $('copy').disabled = $('srt').disabled = !data.text;
+    say(data.text ? 'হয়ে গেছে।' : 'কোনো কথা পাওয়া যায়নি।');
+  } catch {
+    say('সার্ভারের সাথে যোগাযোগ করা যাচ্ছে না। app.py চালু আছে কি না দেখুন।');
+  } finally {
+    clearInterval(timer);
+    setBusy(false);
+  }
+}
+
+$('record').onclick = async () => {
+  if (recorder) { recorder.stop(); return; }
+  setBusy(true); // no second recorder or file while permission is pending
+  let stream;
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+  } catch {
+    setBusy(false);
+    say('মাইক্রোফোন ব্যবহার করা যায়নি। ব্রাউজারে অনুমতি দিন।');
+    return;
+  }
+  const parts = [];
+  recorder = new MediaRecorder(stream);
+  recorder.ondataavailable = event => parts.push(event.data);
+  recorder.onstop = () => {
+    stream.getTracks().forEach(track => track.stop());
+    const type = recorder.mimeType;
+    recorder = null;
+    $('record').textContent = 'রেকর্ড শুরু';
+    send(new Blob(parts, { type }));
+  };
+  recorder.start();
+  $('record').disabled = false; // the file input stays off until recording stops
+  $('record').textContent = 'থামান';
+  say('শুনছি...');
+};
+$('file').onchange = event => {
+  const file = event.target.files[0];
+  event.target.value = '';
+  if (file) send(file);
+};
+$('copy').onclick = async () => {
+  try { await navigator.clipboard.writeText($('text').value); say('কপি হয়েছে।'); }
+  catch { say('কপি করা যায়নি। লেখাটি বেছে নিয়ে Ctrl+C চাপুন।'); }
+};
+$('srt').onclick = () => {
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(new Blob([subtitles], { type: 'text/plain' }));
+  link.download = 'subtitles.srt';
+  link.click();
+  URL.revokeObjectURL(link.href);
+};
+</script>
+</body>
+</html>
